@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="ClipDeck.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ClipDeck"
+    Title="ClipDeck">
+
+    <Window.SystemBackdrop>
+        <DesktopAcrylicBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="Root" Padding="12,12,12,8" RowSpacing="8" KeyDown="Root_KeyDown">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="416" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBox x:Name="SearchBox"
+                 PlaceholderText="Tìm trong clipboard… (không cần gõ dấu)"
+                 CornerRadius="8"
+                 TextChanged="SearchBox_TextChanged"
+                 PreviewKeyDown="SearchBox_PreviewKeyDown" />
+
+        <SelectorBar x:Name="Filter" Grid.Row="1" SelectionChanged="Filter_SelectionChanged">
+            <SelectorBarItem x:Name="FilterAll" Text="Tất cả" IsSelected="True" />
+            <SelectorBarItem x:Name="FilterText" Text="Văn bản" />
+            <SelectorBarItem x:Name="FilterImage" Text="Hình ảnh" />
+            <SelectorBarItem x:Name="FilterFiles" Text="Tệp" />
+            <SelectorBarItem x:Name="FilterPinned" Text="Đã ghim" />
+        </SelectorBar>
+
+        <ListView x:Name="List" Grid.Row="2"
+                  ItemsSource="{x:Bind Items}"
+                  SelectionMode="Single"
+                  IsItemClickEnabled="True"
+                  ItemClick="List_ItemClick"
+                  SelectionChanged="List_SelectionChanged"
+                  RightTapped="List_RightTapped"
+                  Margin="-8,0,-8,0">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:ClipItem">
+                    <Grid ColumnSpacing="12" Padding="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Width="44" Height="44" CornerRadius="8"
+                                Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                            <Grid>
+                                <FontIcon Glyph="{x:Bind Glyph}" FontSize="16"
+                                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                          Visibility="{x:Bind GlyphVisibility}" />
+                                <Image Source="{x:Bind Thumbnail}" Stretch="UniformToFill"
+                                       Visibility="{x:Bind ImageVisibility}" />
+                            </Grid>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="{x:Bind Preview}" MaxLines="2"
+                                       TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{x:Bind Meta}"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+
+                        <FontIcon Grid.Column="2" Glyph="&#xE840;" FontSize="12"
+                                  VerticalAlignment="Top" Margin="0,4,4,0"
+                                  Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                  Visibility="{x:Bind PinVisibility}" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StackPanel x:Name="EmptyState" Grid.Row="2" VerticalAlignment="Center"
+                    HorizontalAlignment="Center" Spacing="8" Visibility="Collapsed">
+            <FontIcon Glyph="&#xE77F;" FontSize="32" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+            <TextBlock x:Name="EmptyText" Text="Chưa có gì ở đây"
+                       Foreground="{ThemeResource TextFillColorTertiaryBrush}" HorizontalAlignment="Center" />
+        </StackPanel>
+
+        <Grid Grid.Row="3" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="Hint" VerticalAlignment="Center"
+                       Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                       TextTrimming="CharacterEllipsis"
+                       Text="↵ dán · ⇧↵ chỉ copy · Ctrl+P ghim · Ctrl+Del xoá · Ctrl+E xem trước" />
+            <Button Grid.Column="1" Click="Settings_Click" Padding="6,4"
+                    Background="Transparent" BorderThickness="0"
+                    ToolTipService.ToolTip="Cài đặt (Ctrl+,)">
+                <FontIcon Glyph="&#xE713;" FontSize="14" />
+            </Button>
+        </Grid>
+
+        <!-- Khung xem trước -->
+        <Grid x:Name="PreviewPane" Grid.Column="1" Grid.RowSpan="4" Margin="12,0,0,4"
+              Padding="14,12" RowSpacing="10" CornerRadius="8" BorderThickness="1"
+              Background="{ThemeResource LayerFillColorDefaultBrush}"
+              BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Spacing="2">
+                <TextBlock x:Name="PreviewTitle" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <TextBlock x:Name="PreviewMeta" Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+            <ScrollViewer x:Name="PreviewScroll" Grid.Row="1"
+                          HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <TextBlock x:Name="PreviewText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <Image x:Name="PreviewImage" Stretch="Uniform" VerticalAlignment="Top" />
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,7 @@
+<Project>
+  <!-- Đưa bin/obj ra đường dẫn ngắn để tránh lỗi MAX_PATH 260 ký tự -->
+  <PropertyGroup>
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(LOCALAPPDATA)\ClipDeckBuild</ArtifactsPath>
+  </PropertyGroup>
+</Project>
