@@ -48,7 +48,7 @@ Clipboard của Windows (Win+V) chỉ giữ 25 mục, không tìm kiếm đượ
 
 **Microsoft Store** — *sắp ra mắt* (đang chờ Microsoft duyệt): <https://apps.microsoft.com/detail/9NNN4F3MWNVC>. Bản Store tự cập nhật, không cần cài .NET.
 
-**Từ bản phát hành:** tải `ClipDeck-0.0.1-win-x64.zip` ở [Releases](../../releases), giải nén vào một thư mục (vd. `%LOCALAPPDATA%\Programs\ClipDeck`), chạy `ClipDeck.exe`. Bật *Khởi động cùng Windows* trong Cài đặt nếu muốn.
+**Từ bản phát hành:** tải `ClipDeck-0.0.2-win-x64.zip` ở [Releases](../../releases), giải nén vào một thư mục (vd. `%LOCALAPPDATA%\Programs\ClipDeck`), chạy `ClipDeck.exe`. Bật *Khởi động cùng Windows* trong Cài đặt nếu muốn.
 
 Yêu cầu: Windows 10 19041+ / Windows 11, x64, [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0). Windows App SDK đã được đóng gói kèm.
 
@@ -91,7 +91,7 @@ Windows giữ Win+V cho clipboard riêng nên app thường không đăng ký đ
 | App chạy quyền Admin | Không chặn được → Win+V mở bảng của Windows | Hoạt động |
 | Khi thoát ClipDeck | Win+V của Windows hoạt động lại ngay | Win+V không làm gì cho tới khi chọn lại "Không" |
 
-> Chế độ Registry ở bản 0.0.1 còn là **thử nghiệm**, và không có trong bản Store.
+> Chế độ Registry vẫn còn là **thử nghiệm**, và không có trong bản Store.
 
 ## Dữ liệu & riêng tư
 

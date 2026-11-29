@@ -7,7 +7,7 @@
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
     <RootNamespace>ClipDeck</RootNamespace>
     <AssemblyName>ClipDeck</AssemblyName>
-    <Version>0.0.1</Version>
+    <Version>0.0.2</Version>
     <Product>ClipDeck</Product>
     <Description>Clipboard manager cho Windows 11</Description>
     <Platforms>x64;ARM64</Platforms>

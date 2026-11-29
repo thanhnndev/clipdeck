@@ -48,7 +48,7 @@ The built-in Windows clipboard (Win+V) keeps only 25 items, has no search, and f
 
 **Microsoft Store** — *coming soon* (in certification): <https://apps.microsoft.com/detail/9NNN4F3MWNVC>. The Store version updates itself and needs no separate .NET install.
 
-**From a release:** download `ClipDeck-0.0.1-win-x64.zip` from [Releases](../../releases), extract it to a folder (e.g. `%LOCALAPPDATA%\Programs\ClipDeck`) and run `ClipDeck.exe`. Turn on *Start with Windows* in Settings if you like.
+**From a release:** download `ClipDeck-0.0.2-win-x64.zip` from [Releases](../../releases), extract it to a folder (e.g. `%LOCALAPPDATA%\Programs\ClipDeck`) and run `ClipDeck.exe`. Turn on *Start with Windows* in Settings if you like.
 
 Requirements: Windows 10 19041+ / Windows 11, x64, [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0). The Windows App SDK is bundled.
 
@@ -91,7 +91,7 @@ Windows reserves Win+V for its own clipboard, so apps normally can't register it
 | Elevated (admin) app focused | Can't intercept → Windows panel opens | Works |
 | After ClipDeck exits | Windows' Win+V works again immediately | Win+V does nothing until you switch back to "Off" |
 
-> Registry mode is **experimental** in 0.0.1 and not available in the Store build.
+> Registry mode is still **experimental** and not available in the Store build.
 
 ## Data & privacy
 
