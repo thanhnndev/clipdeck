@@ -37,6 +37,7 @@ Clipboard của Windows (Win+V) chỉ giữ 25 mục, không tìm kiếm đượ
 - **Dán thẳng** vào app trước đó, hoặc chỉ copy (`Shift+Enter`)
 - **Riêng tư**: tự bỏ qua mật khẩu từ Bitwarden, 1Password, KeePassXC…; chặn thêm app tuỳ ý; dữ liệu chỉ nằm trên máy
 - Giao diện Fluent: Mica/Acrylic, sáng/tối, không hiện trên taskbar hay Alt+Tab
+- **Tiếng Việt và tiếng Anh** — [giúp dịch](CONTRIBUTING.md#translating-clipdeck) sang ngôn ngữ của bạn
 
 <p align="center">
   <img src="docs/images/popup-light.png" width="49%" alt="Giao diện sáng" />
@@ -111,6 +112,7 @@ Xem [PRIVACY.md](PRIVACY.md).
 | `MainWindow.xaml` | Popup: tìm kiếm, danh sách, xem trước |
 | `SettingsWindow.xaml` | Cửa sổ cài đặt |
 | `Native.cs` | P/Invoke: caret (Win32 + MSAA), SendInput, tray… |
+| `Loc.cs`, `Strings/*.json` | Chuỗi giao diện, mỗi ngôn ngữ một file JSON |
 
 ## Hạn chế đã biết
 

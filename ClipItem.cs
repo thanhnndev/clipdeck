@@ -21,13 +21,14 @@ public sealed class ClipItem
     private string? _searchKey;
     public string SearchKey => _searchKey ??= Normalize(Kind switch
     {
-        ClipKind.Image => "hinh anh image " + Text,
+        // tìm được ảnh bằng "image", "hinh anh" và tên trong ngôn ngữ đang dùng
+        ClipKind.Image => $"image hinh anh {Loc.T("Item.Image")} {Text}",
         _ => Text,
     });
 
     public string Preview => Kind switch
     {
-        ClipKind.Image => "Hình ảnh",
+        ClipKind.Image => Loc.T("Item.Image"),
         ClipKind.Files => string.Join(", ", Text.Split('\n').Select(Path.GetFileName)),
         _ => Squash(Text, 400),
     };
@@ -39,8 +40,8 @@ public sealed class ClipItem
             var detail = Kind switch
             {
                 ClipKind.Image => Text,
-                ClipKind.Files => $"{Text.Split('\n').Length} mục",
-                _ => $"{Text.Length:N0} ký tự",
+                ClipKind.Files => Loc.P("Item.Entries", Text.Split('\n').Length),
+                _ => Loc.P("Item.Chars", Text.Length),
             };
             return $"{TimeAgo(Time)}  ·  {detail}";
         }
@@ -83,11 +84,11 @@ public sealed class ClipItem
     private static string TimeAgo(DateTimeOffset t)
     {
         var d = DateTimeOffset.Now - t;
-        if (d.TotalSeconds < 60) return "vừa xong";
-        if (d.TotalMinutes < 60) return $"{(int)d.TotalMinutes} phút trước";
-        if (d.TotalHours < 24) return $"{(int)d.TotalHours} giờ trước";
-        if (d.TotalDays < 7) return $"{(int)d.TotalDays} ngày trước";
-        return t.LocalDateTime.ToString("dd/MM/yyyy");
+        if (d.TotalSeconds < 60) return Loc.T("Time.JustNow");
+        if (d.TotalMinutes < 60) return Loc.P("Time.Minutes", (int)d.TotalMinutes);
+        if (d.TotalHours < 24) return Loc.P("Time.Hours", (int)d.TotalHours);
+        if (d.TotalDays < 7) return Loc.P("Time.Days", (int)d.TotalDays);
+        return t.LocalDateTime.ToString("d", Loc.Culture);
     }
 
     /// <summary>Bỏ dấu tiếng Việt + lowercase để tìm kiếm không cần gõ dấu.</summary>

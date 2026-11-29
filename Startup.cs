@@ -42,8 +42,8 @@ internal static class Startup
             return state switch
             {
                 StartupTaskState.Enabled or StartupTaskState.EnabledByPolicy => null,
-                StartupTaskState.DisabledByUser => "Bạn đã tắt ClipDeck trong Task Manager → Startup apps. Hãy bật lại ở đó.",
-                _ => "Chính sách của máy không cho phép khởi động cùng Windows.",
+                StartupTaskState.DisabledByUser => Loc.T("Settings.Startup.DisabledByUser"),
+                _ => Loc.T("Settings.Startup.DisabledByPolicy"),
             };
         }
 

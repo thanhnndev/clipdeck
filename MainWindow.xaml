@@ -23,17 +23,17 @@
         </Grid.RowDefinitions>
 
         <TextBox x:Name="SearchBox"
-                 PlaceholderText="Tìm trong clipboard… (không cần gõ dấu)"
+                 PlaceholderText="{local:L Key=Popup.SearchPlaceholder}"
                  CornerRadius="8"
                  TextChanged="SearchBox_TextChanged"
                  PreviewKeyDown="SearchBox_PreviewKeyDown" />
 
         <SelectorBar x:Name="Filter" Grid.Row="1" SelectionChanged="Filter_SelectionChanged">
-            <SelectorBarItem x:Name="FilterAll" Text="Tất cả" IsSelected="True" />
-            <SelectorBarItem x:Name="FilterText" Text="Văn bản" />
-            <SelectorBarItem x:Name="FilterImage" Text="Hình ảnh" />
-            <SelectorBarItem x:Name="FilterFiles" Text="Tệp" />
-            <SelectorBarItem x:Name="FilterPinned" Text="Đã ghim" />
+            <SelectorBarItem x:Name="FilterAll" Text="{local:L Key=Popup.Filter.All}" IsSelected="True" />
+            <SelectorBarItem x:Name="FilterText" Text="{local:L Key=Popup.Filter.Text}" />
+            <SelectorBarItem x:Name="FilterImage" Text="{local:L Key=Popup.Filter.Images}" />
+            <SelectorBarItem x:Name="FilterFiles" Text="{local:L Key=Popup.Filter.Files}" />
+            <SelectorBarItem x:Name="FilterPinned" Text="{local:L Key=Popup.Filter.Pinned}" />
         </SelectorBar>
 
         <ListView x:Name="List" Grid.Row="2"
@@ -84,7 +84,7 @@
         <StackPanel x:Name="EmptyState" Grid.Row="2" VerticalAlignment="Center"
                     HorizontalAlignment="Center" Spacing="8" Visibility="Collapsed">
             <FontIcon Glyph="&#xE77F;" FontSize="32" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
-            <TextBlock x:Name="EmptyText" Text="Chưa có gì ở đây"
+            <TextBlock x:Name="EmptyText" Text="{local:L Key=Popup.Empty.NoItems}"
                        Foreground="{ThemeResource TextFillColorTertiaryBrush}" HorizontalAlignment="Center" />
         </StackPanel>
 
@@ -97,10 +97,10 @@
                        Style="{StaticResource CaptionTextBlockStyle}"
                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                        TextTrimming="CharacterEllipsis"
-                       Text="↵ dán · ⇧↵ chỉ copy · Ctrl+P ghim · Ctrl+Del xoá · Ctrl+E xem trước" />
+                       Text="{local:L Key=Popup.Hint}" />
             <Button Grid.Column="1" Click="Settings_Click" Padding="6,4"
                     Background="Transparent" BorderThickness="0"
-                    ToolTipService.ToolTip="Cài đặt (Ctrl+,)">
+                    ToolTipService.ToolTip="{local:L Key=Popup.SettingsTooltip}">
                 <FontIcon Glyph="&#xE713;" FontSize="14" />
             </Button>
         </Grid>

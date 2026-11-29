@@ -37,6 +37,7 @@ The built-in Windows clipboard (Win+V) keeps only 25 items, has no search, and f
 - **Paste directly** into the previous app, or copy only (`Shift+Enter`)
 - **Private**: skips passwords from Bitwarden, 1Password, KeePassXC…; block any app you like; data never leaves your device
 - Fluent design: Mica/Acrylic, light/dark, hidden from the taskbar and Alt+Tab
+- **English and Vietnamese** UI — [help translate](CONTRIBUTING.md#translating-clipdeck) into your language
 
 <p align="center">
   <img src="docs/images/popup-light.png" width="49%" alt="Light theme" />
@@ -111,6 +112,7 @@ See [PRIVACY.md](PRIVACY.md).
 | `MainWindow.xaml` | Popup: search, list, preview |
 | `SettingsWindow.xaml` | Settings window |
 | `Native.cs` | P/Invoke: caret (Win32 + MSAA), SendInput, tray… |
+| `Loc.cs`, `Strings/*.json` | UI strings, one JSON file per language |
 
 ## Known limitations
 

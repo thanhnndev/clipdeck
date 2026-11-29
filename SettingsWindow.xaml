@@ -3,7 +3,7 @@
     x:Class="ClipDeck.SettingsWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Cài đặt ClipDeck">
+    xmlns:local="using:ClipDeck">
 
     <Window.SystemBackdrop>
         <MicaBackdrop />
@@ -45,16 +45,16 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <Image x:Name="TitleIcon" Width="16" Height="16" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Text="Cài đặt ClipDeck" VerticalAlignment="Center"
+            <TextBlock Grid.Column="1" Text="{local:L Key=Settings.WindowTitle}" VerticalAlignment="Center"
                        Style="{StaticResource CaptionTextBlockStyle}" />
         </Grid>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel MaxWidth="820" Padding="32,4,32,32" Spacing="4">
-                <TextBlock Text="Cài đặt" Style="{StaticResource TitleTextBlockStyle}" Margin="0,0,0,4" />
+                <TextBlock Text="{local:L Key=Settings.Header}" Style="{StaticResource TitleTextBlockStyle}" Margin="0,0,0,4" />
 
                 <!-- ===== Chung ===== -->
-                <TextBlock Text="Chung" Style="{StaticResource Section}" />
+                <TextBlock Text="{local:L Key=Settings.Section.General}" Style="{StaticResource Section}" />
 
                 <Border Style="{StaticResource Card}">
                     <Grid ColumnSpacing="16" RowSpacing="10">
@@ -69,7 +69,7 @@
                         </Grid.RowDefinitions>
                         <FontIcon Glyph="&#xE765;" Style="{StaticResource CardIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Phím tắt mở popup" />
+                            <TextBlock Text="{local:L Key=Settings.Hotkey.Title}" />
                             <TextBlock x:Name="HotkeyStatus" Style="{StaticResource CardDesc}" />
                         </StackPanel>
                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
@@ -92,15 +92,15 @@
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE77F;" Style="{StaticResource CardIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                            <TextBlock Text="Dùng Win+V cho ClipDeck" />
+                            <TextBlock Text="{local:L Key=Settings.WinV.Title}" />
                             <TextBlock x:Name="WinVDesc" Style="{StaticResource CardDesc}" />
                             <TextBlock x:Name="WinVStatus" Style="{StaticResource CardDesc}" />
                         </StackPanel>
                         <ComboBox x:Name="WinVBox" Grid.Column="2" MinWidth="220" VerticalAlignment="Center"
                                   SelectionChanged="WinV_Changed">
-                            <ComboBoxItem Content="Không (giữ của Windows)" />
-                            <ComboBoxItem Content="Keyboard hook (khuyên dùng)" />
-                            <ComboBoxItem Content="Tắt Win+V của Windows (Registry)" />
+                            <ComboBoxItem Content="{local:L Key=Settings.WinV.Off}" />
+                            <ComboBoxItem Content="{local:L Key=Settings.WinV.Hook}" />
+                            <ComboBoxItem Content="{local:L Key=Settings.WinV.Registry}" />
                         </ComboBox>
                     </Grid>
                 </Border>
@@ -114,14 +114,14 @@
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE8B0;" Style="{StaticResource CardIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Vị trí mở popup" />
+                            <TextBlock Text="{local:L Key=Settings.Placement.Title}" />
                             <TextBlock Style="{StaticResource CardDesc}"
-                                       Text="Tại con trỏ nhập liệu: mở ngay dưới dấu nháy chỗ bạn đang gõ. App nào không cho biết vị trí dấu nháy thì popup mở giữa màn hình." />
+                                       Text="{local:L Key=Settings.Placement.Desc}" />
                         </StackPanel>
                         <ComboBox x:Name="PlacementBox" Grid.Column="2" MinWidth="220" VerticalAlignment="Center"
                                   SelectionChanged="Placement_Changed">
-                            <ComboBoxItem Content="Tại con trỏ nhập liệu" />
-                            <ComboBoxItem Content="Giữa màn hình" />
+                            <ComboBoxItem Content="{local:L Key=Settings.Placement.Caret}" />
+                            <ComboBoxItem Content="{local:L Key=Settings.Placement.Center}" />
                         </ComboBox>
                     </Grid>
                 </Border>
@@ -135,15 +135,40 @@
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE790;" Style="{StaticResource CardIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Giao diện" />
-                            <TextBlock Style="{StaticResource CardDesc}" Text="Màu sáng / tối của popup và cửa sổ cài đặt" />
+                            <TextBlock Text="{local:L Key=Settings.Theme.Title}" />
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{local:L Key=Settings.Theme.Desc}" />
                         </StackPanel>
                         <ComboBox x:Name="ThemeBox" Grid.Column="2" MinWidth="220" VerticalAlignment="Center"
                                   SelectionChanged="Theme_Changed">
-                            <ComboBoxItem Content="Theo hệ thống" />
-                            <ComboBoxItem Content="Sáng" />
-                            <ComboBoxItem Content="Tối" />
+                            <ComboBoxItem Content="{local:L Key=Settings.Theme.System}" />
+                            <ComboBoxItem Content="{local:L Key=Settings.Theme.Light}" />
+                            <ComboBoxItem Content="{local:L Key=Settings.Theme.Dark}" />
                         </ComboBox>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xF2B7;" Style="{StaticResource CardIcon}" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="{local:L Key=Settings.Language.Title}" />
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{local:L Key=Settings.Language.Desc}" />
+                            <StackPanel x:Name="LanguagePending" Orientation="Horizontal" Spacing="8"
+                                        Margin="0,4,0,0" Visibility="Collapsed">
+                                <TextBlock VerticalAlignment="Center" Style="{StaticResource CardDesc}"
+                                           Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                           Text="{local:L Key=Settings.Language.Pending}" />
+                                <HyperlinkButton Padding="4,2" Click="Restart_Click"
+                                                 Content="{local:L Key=Settings.Language.Restart}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <ComboBox x:Name="LanguageBox" Grid.Column="2" MinWidth="220" VerticalAlignment="Center"
+                                  SelectionChanged="Language_Changed" />
                     </Grid>
                 </Border>
 
@@ -156,10 +181,10 @@
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE8A1;" Style="{StaticResource CardIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Khung xem trước" />
-                            <TextBlock Style="{StaticResource CardDesc}" Text="Hiện nội dung đầy đủ bên phải popup (bật/tắt nhanh bằng Ctrl+E)" />
+                            <TextBlock Text="{local:L Key=Settings.Preview.Title}" />
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{local:L Key=Settings.Preview.Desc}" />
                         </StackPanel>
-                        <ToggleSwitch x:Name="PreviewSwitch" Grid.Column="2" OnContent="Bật" OffContent="Tắt"
+                        <ToggleSwitch x:Name="PreviewSwitch" Grid.Column="2" OnContent="{local:L Key=Common.On}" OffContent="{local:L Key=Common.Off}"
                                       MinWidth="0" Toggled="Preview_Toggled" />
                     </Grid>
                 </Border>
@@ -173,16 +198,16 @@
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE7E8;" Style="{StaticResource CardIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Khởi động cùng Windows" />
-                            <TextBlock Style="{StaticResource CardDesc}" Text="Chạy nền ở khay hệ thống khi đăng nhập" />
+                            <TextBlock Text="{local:L Key=Settings.Startup.Title}" />
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{local:L Key=Settings.Startup.Desc}" />
                         </StackPanel>
-                        <ToggleSwitch x:Name="StartupSwitch" Grid.Column="2" OnContent="Bật" OffContent="Tắt"
+                        <ToggleSwitch x:Name="StartupSwitch" Grid.Column="2" OnContent="{local:L Key=Common.On}" OffContent="{local:L Key=Common.Off}"
                                       MinWidth="0" Toggled="Startup_Toggled" />
                     </Grid>
                 </Border>
 
                 <!-- ===== Lịch sử ===== -->
-                <TextBlock Text="Lịch sử" Style="{StaticResource Section}" />
+                <TextBlock Text="{local:L Key=Settings.Section.History}" Style="{StaticResource Section}" />
 
                 <Border Style="{StaticResource Card}">
                     <Grid ColumnSpacing="16">
@@ -193,8 +218,8 @@
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE81C;" Style="{StaticResource CardIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Số mục tối đa" />
-                            <TextBlock Style="{StaticResource CardDesc}" Text="Mục cũ nhất bị xoá khi vượt giới hạn. Mục đã ghim không tính." />
+                            <TextBlock Text="{local:L Key=Settings.MaxItems.Title}" />
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{local:L Key=Settings.MaxItems.Desc}" />
                         </StackPanel>
                         <NumberBox x:Name="MaxItemsBox" Grid.Column="2" MinWidth="140" VerticalAlignment="Center"
                                    Minimum="50" Maximum="5000" SmallChange="50" LargeChange="500"
@@ -211,16 +236,16 @@
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE823;" Style="{StaticResource CardIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Tự xoá mục cũ" />
-                            <TextBlock Style="{StaticResource CardDesc}" Text="Mục chưa ghim cũ hơn thời hạn này sẽ bị xoá" />
+                            <TextBlock Text="{local:L Key=Settings.Retention.Title}" />
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{local:L Key=Settings.Retention.Desc}" />
                         </StackPanel>
                         <ComboBox x:Name="RetentionBox" Grid.Column="2" MinWidth="220" VerticalAlignment="Center"
                                   SelectionChanged="Retention_Changed">
-                            <ComboBoxItem Content="Không bao giờ" Tag="0" />
-                            <ComboBoxItem Content="Sau 1 ngày" Tag="1" />
-                            <ComboBoxItem Content="Sau 7 ngày" Tag="7" />
-                            <ComboBoxItem Content="Sau 30 ngày" Tag="30" />
-                            <ComboBoxItem Content="Sau 90 ngày" Tag="90" />
+                            <ComboBoxItem Tag="0" />
+                            <ComboBoxItem Tag="1" />
+                            <ComboBoxItem Tag="7" />
+                            <ComboBoxItem Tag="30" />
+                            <ComboBoxItem Tag="90" />
                         </ComboBox>
                     </Grid>
                 </Border>
@@ -234,10 +259,10 @@
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xEB9F;" Style="{StaticResource CardIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Lưu hình ảnh" />
-                            <TextBlock Style="{StaticResource CardDesc}" Text="Ảnh chụp màn hình, ảnh copy từ trình duyệt…" />
+                            <TextBlock Text="{local:L Key=Settings.Images.Title}" />
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{local:L Key=Settings.Images.Desc}" />
                         </StackPanel>
-                        <ToggleSwitch x:Name="ImagesSwitch" Grid.Column="2" OnContent="Bật" OffContent="Tắt"
+                        <ToggleSwitch x:Name="ImagesSwitch" Grid.Column="2" OnContent="{local:L Key=Common.On}" OffContent="{local:L Key=Common.Off}"
                                       MinWidth="0" Toggled="Images_Toggled" />
                     </Grid>
                 </Border>
@@ -251,16 +276,16 @@
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE8B7;" Style="{StaticResource CardIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Lưu tệp và thư mục" />
-                            <TextBlock Style="{StaticResource CardDesc}" Text="Khi copy file trong File Explorer" />
+                            <TextBlock Text="{local:L Key=Settings.Files.Title}" />
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{local:L Key=Settings.Files.Desc}" />
                         </StackPanel>
-                        <ToggleSwitch x:Name="FilesSwitch" Grid.Column="2" OnContent="Bật" OffContent="Tắt"
+                        <ToggleSwitch x:Name="FilesSwitch" Grid.Column="2" OnContent="{local:L Key=Common.On}" OffContent="{local:L Key=Common.Off}"
                                       MinWidth="0" Toggled="Files_Toggled" />
                     </Grid>
                 </Border>
 
                 <!-- ===== Riêng tư ===== -->
-                <TextBlock Text="Riêng tư" Style="{StaticResource Section}" />
+                <TextBlock Text="{local:L Key=Settings.Section.Privacy}" Style="{StaticResource Section}" />
 
                 <Border Style="{StaticResource Card}">
                     <StackPanel Spacing="12">
@@ -271,9 +296,9 @@
                             </Grid.ColumnDefinitions>
                             <FontIcon Glyph="&#xE72E;" Style="{StaticResource CardIcon}" />
                             <StackPanel Grid.Column="1">
-                                <TextBlock Text="Không lưu từ các ứng dụng" />
+                                <TextBlock Text="{local:L Key=Settings.Excluded.Title}" />
                                 <TextBlock Style="{StaticResource CardDesc}"
-                                           Text="Nội dung copy từ những app này sẽ không vào lịch sử. Bitwarden, 1Password, KeePassXC… đã tự được bỏ qua." />
+                                           Text="{local:L Key=Settings.Excluded.Desc}" />
                             </StackPanel>
                         </Grid>
 
@@ -282,10 +307,10 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <AutoSuggestBox x:Name="AppSuggest" PlaceholderText="Tên app, vd. keepass.exe — gõ để gợi ý app đang chạy"
+                            <AutoSuggestBox x:Name="AppSuggest" PlaceholderText="{local:L Key=Settings.Excluded.Placeholder}"
                                             TextChanged="AppSuggest_TextChanged"
                                             QuerySubmitted="AppSuggest_QuerySubmitted" />
-                            <Button Grid.Column="1" Content="Thêm" Click="AddApp_Click" />
+                            <Button Grid.Column="1" Content="{local:L Key=Settings.Excluded.Add}" Click="AddApp_Click" />
                         </Grid>
 
                         <ItemsControl x:Name="ExcludedList" Margin="40,0,0,0">
@@ -300,7 +325,7 @@
                                         <TextBlock Text="{x:Bind}" VerticalAlignment="Center" />
                                         <Button Grid.Column="1" Tag="{x:Bind}" Click="RemoveApp_Click"
                                                 Background="Transparent" BorderThickness="0" Padding="6,4"
-                                                ToolTipService.ToolTip="Bỏ khỏi danh sách">
+                                                ToolTipService.ToolTip="{local:L Key=Settings.Excluded.Remove}">
                                             <FontIcon Glyph="&#xE711;" FontSize="12" />
                                         </Button>
                                     </Grid>
@@ -308,12 +333,12 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                         <TextBlock x:Name="ExcludedEmpty" Margin="40,0,0,0" Style="{StaticResource CardDesc}"
-                                   Text="Chưa có app nào." />
+                                   Text="{local:L Key=Settings.Excluded.Empty}" />
                     </StackPanel>
                 </Border>
 
                 <!-- ===== Dữ liệu ===== -->
-                <TextBlock Text="Dữ liệu" Style="{StaticResource Section}" />
+                <TextBlock Text="{local:L Key=Settings.Section.Data}" Style="{StaticResource Section}" />
 
                 <Border Style="{StaticResource Card}">
                     <Grid ColumnSpacing="16">
@@ -324,10 +349,10 @@
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE8F1;" Style="{StaticResource CardIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Thư mục dữ liệu" />
+                            <TextBlock Text="{local:L Key=Settings.Data.Title}" />
                             <TextBlock x:Name="DataPathText" Style="{StaticResource CardDesc}" IsTextSelectionEnabled="True" />
                         </StackPanel>
-                        <Button Grid.Column="2" Content="Mở thư mục" Click="OpenData_Click" VerticalAlignment="Center" />
+                        <Button Grid.Column="2" Content="{local:L Key=Settings.Data.Open}" Click="OpenData_Click" VerticalAlignment="Center" />
                     </Grid>
                 </Border>
 
@@ -340,16 +365,16 @@
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE74D;" Style="{StaticResource CardIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Xoá lịch sử" />
+                            <TextBlock Text="{local:L Key=Settings.Clear.Title}" />
                             <TextBlock x:Name="HistoryCountText" Style="{StaticResource CardDesc}" />
                         </StackPanel>
-                        <Button x:Name="ClearButton" Grid.Column="2" Content="Xoá…" VerticalAlignment="Center">
+                        <Button x:Name="ClearButton" Grid.Column="2" Content="{local:L Key=Settings.Clear.Button}" VerticalAlignment="Center">
                             <Button.Flyout>
                                 <Flyout x:Name="ClearFlyout">
                                     <StackPanel Spacing="12" MaxWidth="280">
                                         <TextBlock TextWrapping="Wrap"
-                                                   Text="Xoá tất cả mục chưa ghim? Không thể hoàn tác." />
-                                        <Button Content="Xoá lịch sử" Click="ClearConfirm_Click"
+                                                   Text="{local:L Key=Settings.Clear.Confirm}" />
+                                        <Button Content="{local:L Key=Settings.Clear.ConfirmButton}" Click="ClearConfirm_Click"
                                                 Style="{StaticResource AccentButtonStyle}" />
                                     </StackPanel>
                                 </Flyout>

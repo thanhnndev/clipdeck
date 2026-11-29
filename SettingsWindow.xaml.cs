@@ -19,6 +19,7 @@ public sealed partial class SettingsWindow : Window
     public SettingsWindow()
     {
         InitializeComponent();
+        Title = Loc.T("Settings.WindowTitle");
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(TitleBar);
@@ -58,7 +59,7 @@ public sealed partial class SettingsWindow : Window
         ModWin.IsChecked = (_s.HotkeyModifiers & MOD_WIN) != 0;
         foreach (var vk in HotkeyKeys) HotkeyKeyBox.Items.Add(new ComboBoxItem { Content = KeyName(vk), Tag = vk });
         HotkeyKeyBox.SelectedItem = HotkeyKeyBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (uint)i.Tag == _s.HotkeyKey);
-        SetHotkeyStatus($"Đang dùng: {App.Current.HotkeyText}", ok: true);
+        SetHotkeyStatus(Loc.F("Settings.Hotkey.Current", App.Current.HotkeyText), ok: true);
 
         WinVBox.SelectedIndex = (int)App.Current.WinVMode;
         UpdateWinVText();
@@ -70,10 +71,17 @@ public sealed partial class SettingsWindow : Window
         if (AppInfo.IsPackaged && WinVBox.Items[2] is ComboBoxItem regItem)
         {
             regItem.IsEnabled = false;
-            regItem.Content = "Registry (không có ở bản Store)";
+            regItem.Content = Loc.T("Settings.WinV.RegistryStore");
         }
 
+        LoadLanguages();
+
         MaxItemsBox.Value = _s.MaxItems;
+        foreach (var item in RetentionBox.Items.Cast<ComboBoxItem>())
+        {
+            int days = int.Parse((string)item.Tag);
+            item.Content = days == 0 ? Loc.T("Settings.Retention.Never") : Loc.P("Settings.Retention.After", days);
+        }
         RetentionBox.SelectedItem = RetentionBox.Items.Cast<ComboBoxItem>()
             .FirstOrDefault(i => int.Parse((string)i.Tag) == _s.RetentionDays) ?? RetentionBox.Items[0];
         ImagesSwitch.IsOn = _s.CaptureImages;
@@ -85,7 +93,7 @@ public sealed partial class SettingsWindow : Window
 
         DataPathText.Text = ClipStore.DataDir;
         var ver = typeof(App).Assembly.GetName().Version;
-        AboutText.Text = $"ClipDeck {ver?.ToString(3)} · Mọi dữ liệu chỉ lưu trên máy này, không gửi đi đâu.";
+        AboutText.Text = Loc.F("Settings.About", ver?.ToString(3));
         if (Settings.Demo) SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();
     }
 
@@ -112,7 +120,7 @@ public sealed partial class SettingsWindow : Window
                   | (ModShift.IsChecked == true ? MOD_SHIFT : 0) | (ModWin.IsChecked == true ? MOD_WIN : 0);
         uint vk = (uint)keyItem.Tag;
 
-        if (mods == 0) { SetHotkeyStatus("Chọn ít nhất một phím Ctrl / Alt / Shift / Win", ok: false); return; }
+        if (mods == 0) { SetHotkeyStatus(Loc.T("Settings.Hotkey.NeedModifier"), ok: false); return; }
 
         var combo = FormatHotkey(mods, vk);
         if (App.Current.TrySetHotkey(mods, vk))
@@ -120,11 +128,11 @@ public sealed partial class SettingsWindow : Window
             _s.HotkeyModifiers = mods;
             _s.HotkeyKey = vk;
             _s.Save();
-            SetHotkeyStatus($"Đang dùng: {combo}", ok: true);
+            SetHotkeyStatus(Loc.F("Settings.Hotkey.Current", combo), ok: true);
         }
         else
         {
-            SetHotkeyStatus($"{combo} đã bị Windows hoặc app khác dùng. Vẫn giữ {App.Current.HotkeyText}.", ok: false);
+            SetHotkeyStatus(Loc.F("Settings.Hotkey.Taken", combo, App.Current.HotkeyText), ok: false);
         }
     }
 
@@ -150,13 +158,10 @@ public sealed partial class SettingsWindow : Window
             var dialog = new ContentDialog
             {
                 XamlRoot = Content.XamlRoot,
-                Title = mode == WinVMode.Registry ? "Tắt Win+V của Windows?" : "Trả Win+V lại cho Windows?",
-                Content = mode == WinVMode.Registry
-                    ? "ClipDeck sẽ thêm DisabledHotkeys = \"V\" vào Registry (HKCU) và khởi động lại Explorer. " +
-                      "Taskbar sẽ biến mất vài giây rồi hiện lại.\n\nChọn lại \"Không\" hoặc \"Keyboard hook\" để khôi phục."
-                    : "ClipDeck sẽ gỡ \"V\" khỏi DisabledHotkeys và khởi động lại Explorer. Taskbar sẽ biến mất vài giây.",
-                PrimaryButtonText = "Tiếp tục",
-                CloseButtonText = "Huỷ",
+                Title = Loc.T(mode == WinVMode.Registry ? "Settings.WinV.Disable.Title" : "Settings.WinV.Restore.Title"),
+                Content = Loc.T(mode == WinVMode.Registry ? "Settings.WinV.Disable.Body" : "Settings.WinV.Restore.Body"),
+                PrimaryButtonText = Loc.T("Common.Continue"),
+                CloseButtonText = Loc.T("Common.Cancel"),
                 DefaultButton = ContentDialogButton.Primary,
                 RequestedTheme = (Content as FrameworkElement)?.RequestedTheme ?? ElementTheme.Default,
             };
@@ -184,19 +189,17 @@ public sealed partial class SettingsWindow : Window
         var mode = App.Current.WinVMode;
         WinVDesc.Text = mode switch
         {
-            WinVMode.Hook => "Chặn Win+V trước khi Windows nhận được. Không sửa hệ thống; thoát ClipDeck là Win+V của Windows hoạt động lại. " +
-                             "Hạn chế: khi đang ở app chạy quyền Administrator, Windows không cho chặn nên Win+V sẽ mở bảng của Windows.",
-            WinVMode.Registry => "Đã tắt Win+V của Windows qua Registry (DisabledHotkeys). Hoạt động ở mọi app, kể cả app Administrator. " +
-                                 "Nếu gỡ ClipDeck, hãy chọn lại \"Không\" trước để trả Win+V cho Windows.",
-            _ => $"Win+V vẫn mở clipboard của Windows. ClipDeck dùng phím tắt ở trên ({App.Current.HotkeyText}).",
+            WinVMode.Hook => Loc.T("Settings.WinV.Desc.Hook"),
+            WinVMode.Registry => Loc.T("Settings.WinV.Desc.Registry"),
+            _ => Loc.F("Settings.WinV.Desc.Off", App.Current.HotkeyText),
         };
 
         if (mode == WinVMode.Off) { WinVStatus.Visibility = Visibility.Collapsed; return; }
         WinVStatus.Visibility = Visibility.Visible;
         bool active = App.Current.WinVActive;
         WinVStatus.Text = active
-            ? "✓ Win+V đang mở ClipDeck"
-            : mode == WinVMode.Registry ? "Đang chờ Explorer khởi động lại…" : "Không cài được keyboard hook";
+            ? Loc.T("Settings.WinV.Status.Active")
+            : Loc.T(mode == WinVMode.Registry ? "Settings.WinV.Status.Waiting" : "Settings.WinV.Status.HookFailed");
         WinVStatus.Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[
             active ? "SystemFillColorSuccessBrush" : "SystemFillColorCautionBrush"];
     }
@@ -216,6 +219,29 @@ public sealed partial class SettingsWindow : Window
         _s.Theme = (AppTheme)ThemeBox.SelectedIndex;
         _s.Save();
     }
+
+    // ---------- Ngôn ngữ ----------
+
+    private void LoadLanguages()
+    {
+        LanguageBox.Items.Add(new ComboBoxItem { Content = Loc.T("Settings.Language.System"), Tag = "" });
+        foreach (var (code, name) in Loc.Available)
+            LanguageBox.Items.Add(new ComboBoxItem { Content = name, Tag = code });
+        LanguageBox.SelectedItem = LanguageBox.Items.Cast<ComboBoxItem>()
+            .FirstOrDefault(i => string.Equals((string)i.Tag, _s.Language, StringComparison.OrdinalIgnoreCase))
+            ?? LanguageBox.Items[0];
+    }
+
+    private void Language_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_loading || LanguageBox.SelectedItem is not ComboBoxItem item) return;
+        _s.Language = (string)item.Tag;
+        _s.Save();
+        // các cửa sổ đã dựng bằng ngôn ngữ cũ → cần khởi động lại để áp dụng
+        LanguagePending.Visibility = Visibility.Visible;
+    }
+
+    private void Restart_Click(object sender, RoutedEventArgs e) => App.Current.Restart();
 
     private void Preview_Toggled(object sender, RoutedEventArgs e)
     {
@@ -245,9 +271,9 @@ public sealed partial class SettingsWindow : Window
         await new ContentDialog
         {
             XamlRoot = Content.XamlRoot,
-            Title = "Không bật được",
+            Title = Loc.T("Settings.Startup.ErrorTitle"),
             Content = error,
-            CloseButtonText = "OK",
+            CloseButtonText = Loc.T("Common.OK"),
             RequestedTheme = (Content as FrameworkElement)?.RequestedTheme ?? ElementTheme.Default,
         }.ShowAsync();
     }
@@ -351,6 +377,6 @@ public sealed partial class SettingsWindow : Window
     private void RefreshHistoryCount()
     {
         var (total, pinned) = App.Current.HistoryCount();
-        HistoryCountText.Text = $"Đang có {total:N0} mục, trong đó {pinned:N0} mục đã ghim (sẽ được giữ lại)";
+        HistoryCountText.Text = Loc.P("Settings.Clear.Count", total, pinned);
     }
 }

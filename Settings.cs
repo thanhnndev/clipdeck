@@ -23,6 +23,8 @@ public sealed class Settings
     public uint HotkeyKey { get; set; } = 0x56; // V
     public PopupPlacement Placement { get; set; } = PopupPlacement.Caret;
     public AppTheme Theme { get; set; } = AppTheme.System;
+    /// <summary>Mã ngôn ngữ giao diện ("en", "vi"…); rỗng = theo Windows.</summary>
+    public string Language { get; set; } = "";
     public bool PreviewOpen { get; set; } = true;
     public WinVMode WinV { get; set; } = WinVMode.Off;
     /// <summary>ClipDeck đã tự thêm "V" vào DisabledHotkeys (để biết mà gỡ ra).</summary>

@@ -204,7 +204,7 @@ public sealed partial class MainWindow : Window
 
         bool empty = Items.Count == 0;
         EmptyState.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
-        EmptyText.Text = _all.Count == 0 ? $"Chưa có gì — hãy copy thứ gì đó" : "Không tìm thấy kết quả";
+        EmptyText.Text = Loc.T(_all.Count == 0 ? "Popup.Empty.NoItems" : "Popup.Empty.NoResults");
         if (!empty) { List.SelectedIndex = 0; List.ScrollIntoView(Items[0]); }
         UpdatePreview();
     }
@@ -225,16 +225,17 @@ public sealed partial class MainWindow : Window
 
         if (item is null)
         {
-            PreviewTitle.Text = "Xem trước";
-            PreviewMeta.Text = "Chọn một mục để xem nội dung đầy đủ";
+            PreviewTitle.Text = Loc.T("Preview.Title");
+            PreviewMeta.Text = Loc.T("Preview.SelectItem");
             return;
         }
 
-        PreviewMeta.Text = $"{item.Time.LocalDateTime:HH:mm, dd/MM/yyyy}{(item.Pinned ? "  ·  đã ghim" : "")}";
+        PreviewMeta.Text = item.Time.LocalDateTime.ToString("g", Loc.Culture)
+                         + (item.Pinned ? "  ·  " + Loc.T("Preview.Pinned") : "");
         switch (item.Kind)
         {
             case ClipKind.Image:
-                PreviewTitle.Text = $"Hình ảnh  ·  {item.Text}";
+                PreviewTitle.Text = $"{Loc.T("Item.Image")}  ·  {item.Text}";
                 if (item.ImagePath is not null && File.Exists(item.ImagePath))
                 {
                     PreviewImage.Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage
@@ -248,14 +249,14 @@ public sealed partial class MainWindow : Window
 
             case ClipKind.Files:
                 var paths = item.Text.Split('\n');
-                PreviewTitle.Text = $"{paths.Length} tệp / thư mục";
+                PreviewTitle.Text = Loc.P("Preview.Files", paths.Length);
                 ShowPreviewText(string.Join("\n\n", paths), mono: false);
                 break;
 
             default:
                 var lines = item.Text.Count(c => c == '\n') + 1;
-                PreviewTitle.Text = item.Glyph == "" ? "Liên kết" : "Văn bản";
-                PreviewMeta.Text += $"  ·  {item.Text.Length:N0} ký tự, {lines:N0} dòng";
+                PreviewTitle.Text = Loc.T(item.Glyph == "" ? "Preview.Link" : "Preview.Text");
+                PreviewMeta.Text += $"  ·  {Loc.P("Item.Chars", item.Text.Length)}, {Loc.P("Item.Lines", lines)}";
                 ShowPreviewText(item.Text.Length > 20_000 ? item.Text[..20_000] + "\n…" : item.Text,
                                 mono: LooksLikeCode(item.Text));
                 break;
@@ -350,11 +351,11 @@ public sealed partial class MainWindow : Window
         List.SelectedItem = item;
 
         var menu = new MenuFlyout();
-        var paste = new MenuFlyoutItem { Text = "Dán", Icon = new FontIcon { Glyph = "" } };
+        var paste = new MenuFlyoutItem { Text = Loc.T("Popup.Menu.Paste"), Icon = new FontIcon { Glyph = "" } };
         paste.Click += (_, _) => Paste(item);
-        var pin = new MenuFlyoutItem { Text = item.Pinned ? "Bỏ ghim" : "Ghim", Icon = new FontIcon { Glyph = item.Pinned ? "" : "" } };
+        var pin = new MenuFlyoutItem { Text = Loc.T(item.Pinned ? "Popup.Menu.Unpin" : "Popup.Menu.Pin"), Icon = new FontIcon { Glyph = item.Pinned ? "" : "" } };
         pin.Click += (_, _) => TogglePin(item);
-        var del = new MenuFlyoutItem { Text = "Xoá", Icon = new FontIcon { Glyph = "" } };
+        var del = new MenuFlyoutItem { Text = Loc.T("Popup.Menu.Delete"), Icon = new FontIcon { Glyph = "" } };
         del.Click += (_, _) => Remove(item);
         menu.Items.Add(paste);
         menu.Items.Add(pin);

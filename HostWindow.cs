@@ -58,7 +58,7 @@ internal sealed class HostWindow : IDisposable
         if (Settings.Demo) { HotkeyText = FormatHotkey(s.HotkeyModifiers, s.HotkeyKey); return; }
         if (TryRegister(s.HotkeyModifiers, s.HotkeyKey)) return;
         if (TryRegister(MOD_CONTROL | MOD_ALT, 0x56)) return; // dự phòng Ctrl+Alt+V
-        HotkeyText = "(chưa có phím tắt)";
+        HotkeyText = Loc.T("Hotkey.None");
     }
 
     private bool TryRegister(uint mods, uint vk)

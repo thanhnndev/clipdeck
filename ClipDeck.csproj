@@ -36,6 +36,12 @@
     <Content Include="Assets\ClipDeck.ico" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- UI strings: one JSON file per language, embedded as "Strings.<code>.json" (see Loc.cs) -->
+  <ItemGroup>
+    <None Remove="Strings\*.json" />
+    <EmbeddedResource Include="Strings\*.json" LogicalName="Strings.%(Filename).json" />
+  </ItemGroup>
+
   <!-- Logo MSIX chỉ cần cho bản Store -->
   <ItemGroup Condition="'$(StoreBuild)' == 'true'">
     <Content Include="Assets\*.png" />

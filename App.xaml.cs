@@ -30,12 +30,19 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        _mutex = new Mutex(true, Settings.Demo ? "ClipDeck.Demo.v1" : "ClipDeck.SingleInstance.v1", out bool isFirst);
-        if (!isFirst) { Exit(); return; }
+        var cmdArgs = Environment.GetCommandLineArgs();
+
+        // --restart: bản cũ đang thoát → chờ nó nhả mutex thay vì tự thoát
+        _mutex = new Mutex(false, Settings.Demo ? "ClipDeck.Demo.v1" : "ClipDeck.SingleInstance.v1");
+        bool owned;
+        try { owned = _mutex.WaitOne(cmdArgs.Contains("--restart") ? 10_000 : 0); }
+        catch (AbandonedMutexException) { owned = true; }
+        if (!owned) { _mutex = null; Exit(); return; }
 
         if (!Settings.Demo) Startup.RefreshRunPath();
 
         var settings = Settings.Current;
+        Loc.Init(settings.Language);
         // bản MSIX: Registry bị cô lập nên chế độ Win+V qua Registry không dùng được
         if (AppInfo.IsPackaged && settings.WinV == WinVMode.Registry) settings.WinV = WinVMode.Hook;
         _store = new ClipStore { MaxUnpinned = settings.MaxItems, RetentionDays = settings.RetentionDays };
@@ -55,19 +62,18 @@ public partial class App : Application
         _host.TrayClicked += () => _window.ShowPopup();
         _host.BuildMenu += () => new List<(int, string, bool)>
         {
-            (CmdOpen, $"Mở ClipDeck\t{_host.HotkeyText}", false),
-            (CmdSettings, "Cài đặt…", false),
+            (CmdOpen, $"{Loc.T("Tray.Open")}\t{_host.HotkeyText}", false),
+            (CmdSettings, Loc.T("Tray.Settings"), false),
             (0, "", false),
-            (CmdClear, "Xoá lịch sử (giữ mục đã ghim)", false),
+            (CmdClear, Loc.T("Tray.Clear"), false),
             (0, "", false),
-            (CmdExit, "Thoát", false),
+            (CmdExit, Loc.T("Tray.Exit"), false),
         };
         _host.MenuCommand += OnMenu;
 
         _winV = new WinVOverride(_host, () => _window.Toggle());
         if (!Settings.Demo && settings.WinV != WinVMode.Off) _winV.Apply(settings.WinV);
 
-        var cmdArgs = Environment.GetCommandLineArgs();
         if (cmdArgs.Contains("--settings")) OpenSettings();
         if (cmdArgs.Contains("--show")) _window.ShowPopup();
     }
@@ -144,7 +150,30 @@ public partial class App : Application
     public (int total, int pinned) HistoryCount() =>
         _store is null ? (0, 0) : (_store.Count(), _store.Count(pinnedOnly: true));
 
+    /// <summary>Khởi động lại ClipDeck (vd. sau khi đổi ngôn ngữ) và mở lại cửa sổ cài đặt.</summary>
+    public void Restart()
+    {
+        const string args = "--restart --settings";
+        Shutdown();
+        if (AppInfo.IsPackaged)
+        {
+            // bản MSIX: phải khởi động qua package để giữ package identity
+            Microsoft.Windows.AppLifecycle.AppInstance.Restart(args); // thành công thì không trả về
+        }
+        else if (Environment.ProcessPath is { } exe)
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe, args) { UseShellExecute = false });
+        }
+        Exit();
+    }
+
     private void Quit()
+    {
+        Shutdown();
+        Exit();
+    }
+
+    private void Shutdown()
     {
         _settingsWindow?.Close();
         _winV?.Dispose(); // keyboard hook gỡ ngay; tuỳ chọn Registry giữ nguyên đến khi người dùng tắt
@@ -152,6 +181,6 @@ public partial class App : Application
         _window?.CloseForReal();
         _store?.Dispose();
         _mutex?.ReleaseMutex();
-        Exit();
+        _mutex = null;
     }
 }
