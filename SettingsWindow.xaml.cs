@@ -66,7 +66,12 @@ public sealed partial class SettingsWindow : Window
         PlacementBox.SelectedIndex = (int)_s.Placement;
         ThemeBox.SelectedIndex = (int)_s.Theme;
         PreviewSwitch.IsOn = _s.PreviewOpen;
-        StartupSwitch.IsOn = App.IsStartupEnabled;
+        LoadStartupState();
+        if (AppInfo.IsPackaged && WinVBox.Items[2] is ComboBoxItem regItem)
+        {
+            regItem.IsEnabled = false;
+            regItem.Content = "Registry (không có ở bản Store)";
+        }
 
         MaxItemsBox.Value = _s.MaxItems;
         RetentionBox.SelectedItem = RetentionBox.Items.Cast<ComboBoxItem>()
@@ -219,10 +224,32 @@ public sealed partial class SettingsWindow : Window
         _s.Save();
     }
 
-    private void Startup_Toggled(object sender, RoutedEventArgs e)
+    private async void LoadStartupState()
+    {
+        bool on = await Startup.IsEnabledAsync();
+        bool prev = _loading;
+        _loading = true;
+        StartupSwitch.IsOn = on;
+        _loading = prev;
+    }
+
+    private async void Startup_Toggled(object sender, RoutedEventArgs e)
     {
         if (_loading) return;
-        App.SetStartup(StartupSwitch.IsOn);
+        var error = await Startup.SetAsync(StartupSwitch.IsOn);
+        if (error is null) return;
+
+        _loading = true;
+        StartupSwitch.IsOn = await Startup.IsEnabledAsync();
+        _loading = false;
+        await new ContentDialog
+        {
+            XamlRoot = Content.XamlRoot,
+            Title = "Không bật được",
+            Content = error,
+            CloseButtonText = "OK",
+            RequestedTheme = (Content as FrameworkElement)?.RequestedTheme ?? ElementTheme.Default,
+        }.ShowAsync();
     }
 
     // ---------- Lịch sử ----------

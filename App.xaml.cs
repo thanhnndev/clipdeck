@@ -1,11 +1,9 @@
 using Microsoft.UI.Xaml;
-using Microsoft.Win32;
 
 namespace ClipDeck;
 
 public partial class App : Application
 {
-    private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const int CmdOpen = 1, CmdClear = 2, CmdSettings = 3, CmdExit = 4;
 
     public static new App Current => (App)Application.Current;
@@ -35,10 +33,11 @@ public partial class App : Application
         _mutex = new Mutex(true, Settings.Demo ? "ClipDeck.Demo.v1" : "ClipDeck.SingleInstance.v1", out bool isFirst);
         if (!isFirst) { Exit(); return; }
 
-        // nếu đã bật khởi động cùng Windows, cập nhật đường dẫn theo bản đang chạy (vd. sau khi cài lại)
-        if (IsStartupEnabled && !Settings.Demo) SetStartup(true);
+        if (!Settings.Demo) Startup.RefreshRunPath();
 
         var settings = Settings.Current;
+        // bản MSIX: Registry bị cô lập nên chế độ Win+V qua Registry không dùng được
+        if (AppInfo.IsPackaged && settings.WinV == WinVMode.Registry) settings.WinV = WinVMode.Hook;
         _store = new ClipStore { MaxUnpinned = settings.MaxItems, RetentionDays = settings.RetentionDays };
         _store.Prune();
         settings.Changed += () =>
@@ -144,16 +143,6 @@ public partial class App : Application
 
     public (int total, int pinned) HistoryCount() =>
         _store is null ? (0, 0) : (_store.Count(), _store.Count(pinnedOnly: true));
-
-    public static bool IsStartupEnabled =>
-        Registry.CurrentUser.OpenSubKey(RunKey)?.GetValue("ClipDeck") is not null;
-
-    public static void SetStartup(bool enable)
-    {
-        using var key = Registry.CurrentUser.CreateSubKey(RunKey);
-        if (enable) key.SetValue("ClipDeck", $"\"{Environment.ProcessPath}\"");
-        else key.DeleteValue("ClipDeck", false);
-    }
 
     private void Quit()
     {

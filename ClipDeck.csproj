@@ -36,4 +36,26 @@
     <Content Include="Assets\ClipDeck.ico" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- Logo MSIX chỉ cần cho bản Store -->
+  <ItemGroup Condition="'$(StoreBuild)' == 'true'">
+    <Content Include="Assets\*.png" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(StoreBuild)' != 'true'">
+    <Content Remove="Assets\*.png" />
+    <None Remove="Assets\*.png" />
+  </ItemGroup>
+
+  <!-- Bản Microsoft Store: dotnet publish -p:StoreBuild=true (xem tools\build-msix.ps1) -->
+  <PropertyGroup Condition="'$(StoreBuild)' == 'true'">
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <SelfContained>true</SelfContained>
+    <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <AppxBundle>Never</AppxBundle>
+    <!-- SideloadOnly: tạo .msix (Partner Center nhận trực tiếp). StoreUpload cần thư viện của Visual Studio. -->
+    <UapAppxPackageBuildMode>SideloadOnly</UapAppxPackageBuildMode>
+    <AppxSymbolPackageEnabled>false</AppxSymbolPackageEnabled>
+    <AppxPackageDir>$(ArtifactsPath)\msix\</AppxPackageDir>
+  </PropertyGroup>
+
 </Project>

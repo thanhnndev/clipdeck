@@ -79,7 +79,12 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1   # build + cài vào %LO
 
 Hoặc chỉ build: `dotnet build -c Release` (output nằm ở `%LOCALAPPDATA%\ClipDeckBuild` để tránh giới hạn đường dẫn 260 ký tự).
 
+**Gói Microsoft Store (MSIX):** `.\tools\build-msix.ps1` — hướng dẫn đầy đủ trong [store/STORE.md](store/STORE.md). Bản Store dùng StartupTask để khởi động cùng Windows và chỉ hỗ trợ chế độ Win+V bằng keyboard hook.
+
 ## Dữ liệu & riêng tư
+
+Xem [PRIVACY.md](PRIVACY.md).
+
 
 - Lịch sử: `%LOCALAPPDATA%\ClipDeck\history.db` (SQLite), ảnh trong `images\`, cài đặt trong `settings.json`
 - Không có mạng, không telemetry

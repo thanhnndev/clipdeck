@@ -9,10 +9,11 @@ public sealed class ClipStore : IDisposable
     public int RetentionDays { get; set; }
 
     /// <summary>Thư mục dữ liệu; có thể đổi bằng biến môi trường CLIPDECK_DATA (dùng cho demo/test).</summary>
+    /// Bản MSIX dùng thư mục LocalState của gói (bị xoá khi gỡ app).
     public static readonly string DataDir =
-        Environment.GetEnvironmentVariable("CLIPDECK_DATA") is { Length: > 0 } custom
-            ? custom
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClipDeck");
+        Environment.GetEnvironmentVariable("CLIPDECK_DATA") is { Length: > 0 } custom ? custom
+        : AppInfo.IsPackaged ? Windows.Storage.ApplicationData.Current.LocalFolder.Path
+        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClipDeck");
     public static readonly string ImageDir = Path.Combine(DataDir, "images");
 
     private readonly SqliteConnection _db;
