@@ -5,108 +5,118 @@
 <h1 align="center">ClipDeck</h1>
 
 <p align="center">
-  Clipboard manager native cho Windows 11 — nhanh, gọn, tìm kiếm tức thì.<br/>
-  <sub>A native, keyboard-first clipboard manager for Windows 11, built with WinUI 3.</sub>
+  A native, keyboard-first clipboard manager for Windows 11 — fast, lightweight, instant search.
 </p>
 
 <p align="center">
-  <img src="docs/images/popup-dark.png" width="760" alt="Popup ClipDeck (giao diện tối)" />
+  <b>English</b> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
-
-## Vì sao?
-
-Clipboard của Windows (Win+V) chỉ giữ 25 mục, không tìm kiếm được, mất lịch sử khi khởi động lại. ClipDeck lấy cảm hứng từ các clipboard launcher trên Linux: bấm phím tắt, gõ vài chữ, Enter — xong.
-
-## Tính năng
-
-- **Popup bằng phím tắt** (`Win+Shift+V`, đổi được) — mở ngay **dưới dấu nháy nhập liệu** chỗ bạn đang gõ, hoặc giữa màn hình
-- **Dùng luôn Win+V** thay cho clipboard của Windows (tuỳ chọn, 2 cách — xem bên dưới)
-- **Tìm kiếm tức thì, không cần gõ dấu** — gõ `ca phe` vẫn ra "cà phê"
-- **Lưu text, link, hình ảnh, tệp/thư mục**; lịch sử giữ nguyên sau khi khởi động lại (SQLite)
-- **Khung xem trước**: text dài, code (font monospace), ảnh cỡ lớn, danh sách file
-- **Ghim** mục hay dùng — không bao giờ bị xoá tự động
-- **Dán thẳng** vào app trước đó, hoặc chỉ copy (`Shift+Enter`)
-- **Riêng tư**: tự bỏ qua mật khẩu từ Bitwarden, 1Password, KeePassXC…; chặn thêm app tuỳ ý; dữ liệu chỉ nằm trên máy
-- Giao diện Fluent: Mica/Acrylic, sáng/tối, không hiện trên taskbar hay Alt+Tab
 
 <p align="center">
-  <img src="docs/images/popup-light.png" width="49%" alt="Giao diện sáng" />
-  <img src="docs/images/settings-dark.png" width="49%" alt="Cửa sổ cài đặt" />
+  <a href="https://apps.microsoft.com/detail/9NNN4F3MWNVC"><img src="https://img.shields.io/badge/Microsoft%20Store-coming%20soon-0078D4?logo=microsoft&logoColor=white" alt="Microsoft Store — coming soon" /></a>
+  <a href="../../releases"><img src="https://img.shields.io/github/v/release/thanhnndev/clipdeck?label=release" alt="Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT" /></a>
 </p>
 
-## Phím tắt trong popup
+<p align="center">
+  <img src="docs/images/popup-dark.png" width="760" alt="ClipDeck popup (dark theme)" />
+</p>
 
-| Phím | Tác dụng |
-|---|---|
-| Gõ chữ | Tìm kiếm (không dấu, nhiều từ) |
-| `↑` `↓` `PgUp` `PgDn` | Chọn mục |
-| `Enter` | Dán vào app đang dùng |
-| `Shift+Enter` | Chỉ copy, không dán |
-| `Ctrl+1` … `Ctrl+9` | Dán nhanh mục thứ 1–9 |
-| `Tab` / `Shift+Tab` | Đổi tab: Tất cả · Văn bản · Hình ảnh · Tệp · Đã ghim |
-| `Ctrl+P` | Ghim / bỏ ghim |
-| `Ctrl+Del` | Xoá mục |
-| `Ctrl+E` | Bật/tắt khung xem trước |
-| `Ctrl+,` | Mở cài đặt |
-| `Esc` | Đóng |
+## Why?
 
-## Dùng Win+V cho ClipDeck
+The built-in Windows clipboard (Win+V) keeps only 25 items, has no search, and forgets everything on restart. ClipDeck is inspired by Linux clipboard launchers: press a shortcut, type a few letters, hit Enter — done.
 
-Windows giữ Win+V cho clipboard riêng nên app thường không đăng ký được. ClipDeck có 2 cách, chọn trong **Cài đặt → Dùng Win+V cho ClipDeck**:
+## Features
 
-| | Keyboard hook (khuyên dùng) | Registry |
-|---|---|---|
-| Cách làm | Chặn Win+V bằng low-level keyboard hook trước khi Windows nhận được | Thêm `DisabledHotkeys = "V"` vào `HKCU\…\Explorer\Advanced`, khởi động lại Explorer |
-| Sửa hệ thống | Không | Có (chỉ HKCU, gỡ được từ Cài đặt) |
-| App chạy quyền Admin | Không chặn được → Win+V mở bảng của Windows | Hoạt động |
-| Khi thoát ClipDeck | Win+V của Windows hoạt động lại ngay | Win+V không làm gì cho tới khi chọn lại "Không" |
+- **Hotkey popup** (`Win+Shift+V`, configurable) — opens right **at your text caret**, or centered on screen
+- **Take over Win+V** from the Windows clipboard (optional, two methods — see below)
+- **Instant, accent-insensitive search** — `cafe` finds "café", `ca phe` finds "cà phê"
+- **Text, links, images, files/folders**; history survives restarts (SQLite)
+- **Preview pane**: long text, code (monospace), large images, file lists
+- **Pin** favorites — never pruned automatically
+- **Paste directly** into the previous app, or copy only (`Shift+Enter`)
+- **Private**: skips passwords from Bitwarden, 1Password, KeePassXC…; block any app you like; data never leaves your device
+- Fluent design: Mica/Acrylic, light/dark, hidden from the taskbar and Alt+Tab
 
-> Chế độ Registry ở bản 0.0.1 còn là **thử nghiệm**.
+<p align="center">
+  <img src="docs/images/popup-light.png" width="49%" alt="Light theme" />
+  <img src="docs/images/settings-dark.png" width="49%" alt="Settings window" />
+</p>
 
-## Cài đặt
+## Install
 
-**Từ bản phát hành:** tải `ClipDeck-0.0.1-win-x64.zip` ở [Releases](../../releases), giải nén vào một thư mục (vd. `%LOCALAPPDATA%\Programs\ClipDeck`), chạy `ClipDeck.exe`. Bật *Khởi động cùng Windows* trong Cài đặt nếu muốn.
+**Microsoft Store** — *coming soon* (in certification): <https://apps.microsoft.com/detail/9NNN4F3MWNVC>. The Store version updates itself and needs no separate .NET install.
 
-Yêu cầu: Windows 10 19041+ / Windows 11, x64, [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0). Windows App SDK đã được đóng gói kèm.
+**From a release:** download `ClipDeck-0.0.1-win-x64.zip` from [Releases](../../releases), extract it to a folder (e.g. `%LOCALAPPDATA%\Programs\ClipDeck`) and run `ClipDeck.exe`. Turn on *Start with Windows* in Settings if you like.
 
-**Từ mã nguồn:** cần [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+Requirements: Windows 10 19041+ / Windows 11, x64, [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0). The Windows App SDK is bundled.
+
+**From source:** requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```powershell
 git clone https://github.com/thanhnndev/clipdeck
 cd clipdeck
-powershell -ExecutionPolicy Bypass -File .\install.ps1   # build + cài vào %LOCALAPPDATA%\Programs\ClipDeck
+powershell -ExecutionPolicy Bypass -File .\install.ps1   # build + install to %LOCALAPPDATA%\Programs\ClipDeck
 ```
 
-Hoặc chỉ build: `dotnet build -c Release` (output nằm ở `%LOCALAPPDATA%\ClipDeckBuild` để tránh giới hạn đường dẫn 260 ký tự).
+Or just build: `dotnet build -c Release` (output goes to `%LOCALAPPDATA%\ClipDeckBuild` to avoid the 260-character path limit).
 
-**Gói Microsoft Store (MSIX):** `.\tools\build-msix.ps1` — hướng dẫn đầy đủ trong [store/STORE.md](store/STORE.md). Bản Store dùng StartupTask để khởi động cùng Windows và chỉ hỗ trợ chế độ Win+V bằng keyboard hook.
+**Microsoft Store package (MSIX):** `.\tools\build-msix.ps1` — see [store/STORE.md](store/STORE.md). The Store build uses a StartupTask for launch-at-login and supports only the keyboard-hook Win+V mode.
 
-## Dữ liệu & riêng tư
+## Popup shortcuts
 
-Xem [PRIVACY.md](PRIVACY.md).
-
-
-- Lịch sử: `%LOCALAPPDATA%\ClipDeck\history.db` (SQLite), ảnh trong `images\`, cài đặt trong `settings.json`
-- Không có mạng, không telemetry
-- Nội dung có cờ `ExcludeClipboardContentFromMonitorProcessing` / `CanIncludeInClipboardHistory = 0` (chuẩn mà các trình quản lý mật khẩu dùng) sẽ không được lưu
-
-## Cấu trúc mã
-
-| File | Vai trò |
+| Key | Action |
 |---|---|
-| `HostWindow.cs` | Cửa sổ Win32 ẩn: `WM_CLIPBOARDUPDATE`, phím tắt toàn cục, icon khay |
-| `ClipboardService.cs` | Đọc/ghi clipboard (WinRT `DataPackage`) |
-| `ClipStore.cs` | Lưu trữ SQLite, giới hạn số mục, tự xoá mục cũ |
-| `WinVOverride.cs` | Chiếm Win+V: keyboard hook hoặc Registry |
-| `MainWindow.xaml` | Popup: tìm kiếm, danh sách, xem trước |
-| `SettingsWindow.xaml` | Cửa sổ cài đặt |
+| Type | Search (accent-insensitive, multiple words) |
+| `↑` `↓` `PgUp` `PgDn` | Select |
+| `Enter` | Paste into the active app |
+| `Shift+Enter` | Copy only, don't paste |
+| `Ctrl+1` … `Ctrl+9` | Quick-paste item 1–9 |
+| `Tab` / `Shift+Tab` | Switch tab: All · Text · Images · Files · Pinned |
+| `Ctrl+P` | Pin / unpin |
+| `Ctrl+Del` | Delete item |
+| `Ctrl+E` | Toggle preview pane |
+| `Ctrl+,` | Open settings |
+| `Esc` | Close |
+
+## Using Win+V for ClipDeck
+
+Windows reserves Win+V for its own clipboard, so apps normally can't register it. ClipDeck offers two methods in **Settings → Use Win+V for ClipDeck**:
+
+| | Keyboard hook (recommended) | Registry |
+|---|---|---|
+| How | Intercepts Win+V with a low-level keyboard hook before Windows sees it | Adds `DisabledHotkeys = "V"` under `HKCU\…\Explorer\Advanced` and restarts Explorer |
+| Changes the system | No | Yes (HKCU only, reversible from Settings) |
+| Elevated (admin) app focused | Can't intercept → Windows panel opens | Works |
+| After ClipDeck exits | Windows' Win+V works again immediately | Win+V does nothing until you switch back to "Off" |
+
+> Registry mode is **experimental** in 0.0.1 and not available in the Store build.
+
+## Data & privacy
+
+See [PRIVACY.md](PRIVACY.md).
+
+- History: `%LOCALAPPDATA%\ClipDeck\history.db` (SQLite), images in `images\`, settings in `settings.json`
+- No network access, no telemetry
+- Content flagged with `ExcludeClipboardContentFromMonitorProcessing` / `CanIncludeInClipboardHistory = 0` (the standard password managers use) is never stored
+
+## Code layout
+
+| File | Role |
+|---|---|
+| `HostWindow.cs` | Hidden Win32 window: `WM_CLIPBOARDUPDATE`, global hotkey, tray icon |
+| `ClipboardService.cs` | Clipboard read/write (WinRT `DataPackage`) |
+| `ClipStore.cs` | SQLite storage, item limit, retention |
+| `WinVOverride.cs` | Win+V takeover: keyboard hook or Registry |
+| `MainWindow.xaml` | Popup: search, list, preview |
+| `SettingsWindow.xaml` | Settings window |
 | `Native.cs` | P/Invoke: caret (Win32 + MSAA), SendInput, tray… |
 
-## Hạn chế đã biết
+## Known limitations
 
-- Một số app (Windows Terminal, vài game/app vẽ chữ riêng) không cho biết vị trí dấu nháy → popup mở giữa màn hình
-- Chưa có bản ARM64 dựng sẵn (build từ mã nguồn với `-r win-arm64`)
+- Some apps (Windows Terminal, games or apps that draw their own text) don't expose the caret position → the popup opens centered
+- No prebuilt ARM64 binary yet (build from source with `-r win-arm64`)
 
-## Giấy phép
+## License
 
 [MIT](LICENSE)
