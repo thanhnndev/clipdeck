@@ -6,10 +6,11 @@
   Dùng tools\build-msix.ps1 để điền các giá trị đó khi build.
 -->
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap desktop rescap">
-  <Identity Name="ClipDeck.Dev" Publisher="CN=ClipDeckDev" Version="0.0.1.0" />
+  <Identity Name="thanhnndev.ClipDeckClipboardManager" Publisher="CN=4A8FC30E-B813-4331-AC53-4CB290B41E00" Version="0.0.1.0" />
   <Properties>
-    <DisplayName>ClipDeck</DisplayName>
-    <PublisherDisplayName>ClipDeck Dev</PublisherDisplayName>
+    <!-- phải trùng tên đã giữ trên Partner Center; tên hiện trong Start menu nằm ở VisualElements -->
+    <DisplayName>ClipDeck – Clipboard Manager</DisplayName>
+    <PublisherDisplayName>thanhnndev</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
   <Dependencies>
