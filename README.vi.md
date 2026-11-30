@@ -13,13 +13,16 @@
 </p>
 
 <p align="center">
-  <a href="https://apps.microsoft.com/detail/9NNN4F3MWNVC"><img src="https://img.shields.io/badge/Microsoft%20Store-s%E1%BA%AFp%20ra%20m%E1%BA%AFt-0078D4?logo=microsoft&logoColor=white" alt="Microsoft Store — sắp ra mắt" /></a>
+  <a href="https://apps.microsoft.com/detail/9NNN4F3MWNVC?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Tải từ Microsoft Store" /></a>
+</p>
+
+<p align="center">
   <a href="../../releases"><img src="https://img.shields.io/github/v/release/thanhnndev/clipdeck?label=release" alt="Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT" /></a>
 </p>
 
 <p align="center">
-  <img src="docs/images/popup-dark.png" width="760" alt="Popup ClipDeck (giao diện tối)" />
+  <img src="docs/images/vi/1-popup-dark.png" width="760" alt="Popup ClipDeck với khung xem trước (giao diện tối)" />
 </p>
 
 ## Vì sao?
@@ -39,14 +42,30 @@ Clipboard của Windows (Win+V) chỉ giữ 25 mục, không tìm kiếm đượ
 - Giao diện Fluent: Mica/Acrylic, sáng/tối, không hiện trên taskbar hay Alt+Tab
 - **Tiếng Việt và tiếng Anh** — [giúp dịch](CONTRIBUTING.md#translating-clipdeck) sang ngôn ngữ của bạn
 
-<p align="center">
-  <img src="docs/images/popup-light.png" width="49%" alt="Giao diện sáng" />
-  <img src="docs/images/settings-dark.png" width="49%" alt="Cửa sổ cài đặt" />
-</p>
+## Ảnh chụp màn hình
+
+<table>
+  <tr>
+    <td><img src="docs/images/vi/2-popup-light.png" alt="Giao diện sáng · mục đã ghim" /></td>
+    <td><img src="docs/images/vi/3-search.png" alt="Tìm không dấu: “ca phe” ra “cà phê”" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Giao diện sáng · mục đã ghim</sub></td>
+    <td align="center"><sub>Tìm không dấu: “ca phe” ra “cà phê”</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/vi/4-images.png" alt="Hình ảnh với khung xem trước lớn" /></td>
+    <td><img src="docs/images/vi/5-settings-general.png" alt="Cài đặt" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Hình ảnh với khung xem trước lớn</sub></td>
+    <td align="center"><sub>Cài đặt</sub></td>
+  </tr>
+</table>
 
 ## Cài đặt
 
-**Microsoft Store** — *sắp ra mắt* (đang chờ Microsoft duyệt): <https://apps.microsoft.com/detail/9NNN4F3MWNVC>. Bản Store tự cập nhật, không cần cài .NET.
+**Microsoft Store (khuyên dùng):** [tải ClipDeck từ Microsoft Store](https://apps.microsoft.com/detail/9NNN4F3MWNVC?mode=direct) — cài một chạm, tự cập nhật, không cần cài .NET.
 
 **Từ bản phát hành:** tải `ClipDeck-0.0.2-win-x64.zip` ở [Releases](../../releases), giải nén vào một thư mục (vd. `%LOCALAPPDATA%\Programs\ClipDeck`), chạy `ClipDeck.exe`. Bật *Khởi động cùng Windows* trong Cài đặt nếu muốn.
 

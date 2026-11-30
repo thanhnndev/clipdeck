@@ -58,7 +58,8 @@ public sealed partial class MainWindow : Window
         };
         Activated += (_, e) =>
         {
-            if (e.WindowActivationState == WindowActivationState.Deactivated) HidePopup();
+            // demo: giữ popup mở khi mất focus để chụp màn hình
+            if (e.WindowActivationState == WindowActivationState.Deactivated) { if (!Settings.Demo) HidePopup(); }
             else SearchBox.Focus(FocusState.Programmatic);
         };
     }

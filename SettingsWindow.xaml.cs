@@ -91,7 +91,8 @@ public sealed partial class SettingsWindow : Window
         ExcludedList.ItemsSource = _excluded;
         UpdateExcludedEmpty();
 
-        DataPathText.Text = ClipStore.DataDir;
+        // demo/ảnh chụp: không lộ đường dẫn thật của máy đang chụp
+        DataPathText.Text = Settings.Demo ? @"%LOCALAPPDATA%\ClipDeck" : ClipStore.DataDir;
         var ver = typeof(App).Assembly.GetName().Version;
         AboutText.Text = Loc.F("Settings.About", ver?.ToString(3));
         if (Settings.Demo) SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();

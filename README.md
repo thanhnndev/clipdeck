@@ -13,13 +13,16 @@
 </p>
 
 <p align="center">
-  <a href="https://apps.microsoft.com/detail/9NNN4F3MWNVC"><img src="https://img.shields.io/badge/Microsoft%20Store-coming%20soon-0078D4?logo=microsoft&logoColor=white" alt="Microsoft Store — coming soon" /></a>
+  <a href="https://apps.microsoft.com/detail/9NNN4F3MWNVC?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft" /></a>
+</p>
+
+<p align="center">
   <a href="../../releases"><img src="https://img.shields.io/github/v/release/thanhnndev/clipdeck?label=release" alt="Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT" /></a>
 </p>
 
 <p align="center">
-  <img src="docs/images/popup-dark.png" width="760" alt="ClipDeck popup (dark theme)" />
+  <img src="docs/images/en/1-popup-dark.png" width="760" alt="ClipDeck popup with the preview pane (dark theme)" />
 </p>
 
 ## Why?
@@ -39,14 +42,30 @@ The built-in Windows clipboard (Win+V) keeps only 25 items, has no search, and f
 - Fluent design: Mica/Acrylic, light/dark, hidden from the taskbar and Alt+Tab
 - **English and Vietnamese** UI — [help translate](CONTRIBUTING.md#translating-clipdeck) into your language
 
-<p align="center">
-  <img src="docs/images/popup-light.png" width="49%" alt="Light theme" />
-  <img src="docs/images/settings-dark.png" width="49%" alt="Settings window" />
-</p>
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/images/en/2-popup-light.png" alt="Light theme · pinned items" /></td>
+    <td><img src="docs/images/en/3-search.png" alt="Accent-insensitive search: “cafe” finds “café”" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Light theme · pinned items</sub></td>
+    <td align="center"><sub>Accent-insensitive search: “cafe” finds “café”</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/en/4-images.png" alt="Images with full-size preview" /></td>
+    <td><img src="docs/images/en/5-settings-general.png" alt="Settings" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Images with full-size preview</sub></td>
+    <td align="center"><sub>Settings</sub></td>
+  </tr>
+</table>
 
 ## Install
 
-**Microsoft Store** — *coming soon* (in certification): <https://apps.microsoft.com/detail/9NNN4F3MWNVC>. The Store version updates itself and needs no separate .NET install.
+**Microsoft Store (recommended):** [get ClipDeck from the Microsoft Store](https://apps.microsoft.com/detail/9NNN4F3MWNVC?mode=direct) — one click, updates itself, no separate .NET install.
 
 **From a release:** download `ClipDeck-0.0.2-win-x64.zip` from [Releases](../../releases), extract it to a folder (e.g. `%LOCALAPPDATA%\Programs\ClipDeck`) and run `ClipDeck.exe`. Turn on *Start with Windows* in Settings if you like.
 

@@ -78,7 +78,7 @@ Kéo file `.msix` vào. Device family: Windows 10/11 Desktop.
 
 **Keywords:** clipboard, clipboard manager, clipboard history, paste, copy, productivity, win+v
 
-**Screenshots** (Desktop, PNG ≥ 1366×768): `docs/images/popup-dark.png`, `docs/images/popup-light.png`, `docs/images/settings-dark.png`
+**Screenshots** (Desktop, PNG ≥ 1366×768): `docs/images/en/*.png` cho listing English, `docs/images/vi/*.png` cho listing Tiếng Việt (6 ảnh, theo thứ tự tên file)
 
 **Store logo** (tuỳ chọn, 300×300 hoặc 1:1): `docs/images/icon.png`
 
